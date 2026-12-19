@@ -1,0 +1,62 @@
+---
+layout: default
+title: The Chronicle
+description: The Red Dirt Crossroads Chronicle
+---
+
+<section class="chronicle">
+
+    <button
+        type="button"
+        class="chronicle-book"
+        id="chronicle-book"
+        aria-label="Turn the Chronicle over">
+
+        <img
+            id="chronicle-cover"
+            src="{{ '/assets/images/chronicle/cover.png' | relative_url }}"
+            alt="The Red Dirt Crossroads Chronicle front cover">
+
+    </button>
+
+    <p class="chronicle-caption">
+        Every life has a story.
+        Every story has a crossroads.
+    </p>
+
+    <p class="chronicle-instructions">
+        Click the cover to turn the book over.
+    </p>
+
+    <p class="image-credit">
+    Cover design and creative direction: Jeffrey Schneider.
+    <br>
+    Artwork created with ChatGPT, December 2026.
+</p>
+
+</section>
+
+<script>
+    const frontCover =
+        "{{ '/assets/images/chronicle/cover.png' | relative_url }}";
+
+    const backCover =
+        "{{ '/assets/images/chronicle/back-cover.png' | relative_url }}";
+
+    const book = document.getElementById("chronicle-book");
+    const cover = document.getElementById("chronicle-cover");
+
+    let showingFront = true;
+
+    book.addEventListener("click", function () {
+
+        showingFront = !showingFront;
+
+        cover.src = showingFront ? frontCover : backCover;
+
+        cover.alt = showingFront
+            ? "The Red Dirt Crossroads Chronicle front cover"
+            : "The Red Dirt Crossroads Chronicle back cover";
+
+    });
+</script>
