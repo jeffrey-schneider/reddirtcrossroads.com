@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: chronicle
 title: The Chronicle
 description: The Red Dirt Crossroads Chronicle
 ---
@@ -10,7 +10,7 @@ description: The Red Dirt Crossroads Chronicle
         type="button"
         class="chronicle-book"
         id="chronicle-book"
-        aria-label="Turn the Chronicle over">
+        aria-label="Open the Chronicle">
 
         <img
             id="chronicle-cover"
@@ -19,44 +19,294 @@ description: The Red Dirt Crossroads Chronicle
 
     </button>
 
+    {% include chronicle-contents.html %}
+
+    {% include chronicle-chapters.html %}
+
+    <nav
+        class="chronicle-navigation"
+        aria-label="Chronicle navigation">
+
+        <button id="previous-page" type="button" disabled>
+            &larr; Previous
+        </button>
+
+        <div class="navigation-center">
+
+            <span id="page-indicator" aria-live="polite">
+                Front Cover
+            </span>
+
+            <button id="contents-page" type="button">
+                Contents
+            </button>
+
+        </div>
+
+        <button id="next-page" type="button">
+            Next &rarr;
+        </button>
+
+    </nav>
+
     <p class="chronicle-caption">
         Every life has a story.
         Every story has a crossroads.
     </p>
 
     <p class="chronicle-instructions">
-        Click the cover to turn the book over.
+        Click the cover to open the Chronicle.
     </p>
 
     <p class="image-credit">
-    Cover design and creative direction: Jeffrey Schneider.
-    <br>
-    Artwork created with ChatGPT, December 2026.
-</p>
+        Cover design and creative direction: Jeffrey Schneider.
+        <br>
+        Artwork created with ChatGPT, December 2026.
+    </p>
 
 </section>
 
 <script>
-    const frontCover =
-        "{{ '/assets/images/chronicle/cover.png' | relative_url }}";
-
-    const backCover =
-        "{{ '/assets/images/chronicle/back-cover.png' | relative_url }}";
 
     const book = document.getElementById("chronicle-book");
     const cover = document.getElementById("chronicle-cover");
+    const contents = document.getElementById("chronicle-contents");
 
-    let showingFront = true;
+    const chapters = Array.from(
+        document.querySelectorAll(".chronicle-spread")
+    );
 
-    book.addEventListener("click", function () {
+    const instructions =
+        document.querySelector(".chronicle-instructions");
 
-        showingFront = !showingFront;
+    const previousButton =
+        document.getElementById("previous-page");
 
-        cover.src = showingFront ? frontCover : backCover;
+    const nextButton =
+        document.getElementById("next-page");
 
-        cover.alt = showingFront
-            ? "The Red Dirt Crossroads Chronicle front cover"
-            : "The Red Dirt Crossroads Chronicle back cover";
+    const contentsButton =
+        document.getElementById("contents-page");
+
+    const pageIndicator =
+        document.getElementById("page-indicator");
+
+
+    /* =====================================
+       Build the Chronicle page sequence
+       ===================================== */
+
+    const pages = [
+
+        {
+            type: "image",
+            title: "Front Cover",
+            image: "{{ '/assets/images/chronicle/cover.png' | relative_url }}",
+            alt: "The Chronicle front cover",
+            instruction: "Click the cover to open the Chronicle."
+        },
+
+        {
+            type: "image",
+            title: "Title Page",
+            image: "{{ '/assets/images/chronicle/opening-spread.png' | relative_url }}",
+            alt: "The Chronicle title page",
+            instruction: "Welcome to the Chronicle."
+        },
+
+        {
+            type: "contents",
+            title: "Table of Contents",
+            element: contents,
+            instruction: "Select a portrait to open a chapter."
+        }
+
+    ];
+
+
+    /* Automatically register every chapter */
+
+    
+chapters.forEach(chapter => {
+
+    const isSpread =
+        chapter.classList.contains("scrapbook-spread");
+
+    pages.push({
+        type: isSpread ? "spread" : "chapter",
+
+        id: chapter.dataset.characterId,
+
+        title: isSpread
+            ? chapter.dataset.pageTitle
+            : chapter.querySelector("h1").textContent.trim(),
+
+        element: chapter,
+
+        instruction: isSpread
+            ? "Explore the memories of Red Dirt Crossroads."
+            : "Explore the people of Red Dirt Crossroads."
+    });
+
+});
+
+
+    /* Append the back cover */
+
+    pages.push({
+
+        type: "image",
+        title: "Back Cover",
+        image: "{{ '/assets/images/chronicle/back-cover.png' | relative_url }}",
+        alt: "The Chronicle back cover",
+        instruction: "You have reached the end of the Chronicle."
 
     });
+
+
+    let currentPage = 0;
+
+
+    /* =====================================
+       Display the selected page
+       ===================================== */
+
+    function displayPage() {
+
+        const page = pages[currentPage];
+
+        book.hidden = true;
+        contents.hidden = true;
+
+        chapters.forEach(chapter => {
+
+            chapter.hidden = true;
+
+        });
+
+
+        if (page.type === "image") {
+
+            cover.src = page.image;
+            cover.alt = page.alt;
+
+            book.hidden = false;
+
+        } else {
+
+            page.element.hidden = false;
+
+        }
+
+
+        instructions.textContent = page.instruction;
+
+        pageIndicator.textContent = page.title;
+
+        previousButton.disabled = currentPage === 0;
+
+        nextButton.disabled =
+            currentPage === pages.length - 1;
+
+        book.disabled =
+            currentPage === pages.length - 1;
+
+        book.setAttribute(
+            "aria-label",
+            book.disabled
+                ? page.alt
+                : "Turn to the next page"
+        );
+
+        contentsButton.disabled =
+            page.type === "contents";
+
+    }
+
+
+    /* =====================================
+       Navigation functions
+       ===================================== */
+
+    function goToPage(index) {
+
+        if (index >= 0 && index < pages.length) {
+
+            currentPage = index;
+
+            displayPage();
+
+        }
+
+    }
+
+
+    function nextPage() {
+
+        goToPage(currentPage + 1);
+
+    }
+
+
+    function previousPage() {
+
+        goToPage(currentPage - 1);
+
+    }
+
+
+    function openContents() {
+
+        const index = pages.findIndex(
+
+            page => page.type === "contents"
+
+        );
+
+        goToPage(index);
+
+    }
+
+
+    function openChapter(characterId) {
+
+        const index = pages.findIndex(
+
+            page => page.type === "chapter"
+                 && page.id === characterId
+
+        );
+
+        goToPage(index);
+
+    }
+
+
+    /* =====================================
+       Register navigation events
+       ===================================== */
+
+    book.addEventListener("click", nextPage);
+
+    nextButton.addEventListener("click", nextPage);
+
+    previousButton.addEventListener("click", previousPage);
+
+    contentsButton.addEventListener("click", openContents);
+
+
+    document.querySelectorAll(".character-link")
+        .forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                openChapter(this.dataset.chapter);
+
+            });
+
+        });
+
+
+    displayPage();
+
 </script>

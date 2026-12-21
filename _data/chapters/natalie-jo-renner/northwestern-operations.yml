@@ -1,0 +1,25 @@
+# =========================================
+# The Red Dirt Crossroads Chronicle
+# Collection: Panoramic Photographs
+#
+# Temporary Book Two photograph.
+#
+# Testing objectives:
+#   Panoramic photograph rendering
+#   Uninterrupted photograph display
+#   Center seam disabled
+# =========================================
+
+title: Norwestern Operations
+
+layout: panoramic
+
+center_seam: false
+
+photo:
+  image: panorama-shots/norwestern-operations.png
+
+  caption: >-
+    Norwestern Operations.
+    Panoramic photograph displayed
+    without the center seam.

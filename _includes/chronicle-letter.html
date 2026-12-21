@@ -1,0 +1,106 @@
+{% comment %}
+=================================================
+File: chronicle-letter.html
+Project: The Red Dirt Crossroads Chronicle
+
+Purpose:
+    Render personal correspondence on simulated
+    paper stationery.
+
+Input:
+    A letter object supplied by a YAML spread.
+
+Supported properties:
+    date
+    location
+    salutation
+    body
+    closing
+    signature
+
+All properties except body are optional.
+
+Dependencies:
+    chronicle.css
+=================================================
+{% endcomment %}
+
+
+{% assign letter = include.letter %}
+
+<article class="chronicle-letter">
+
+    {% comment %}
+    Display the date and location of the letter.
+    {% endcomment %}
+
+    <header class="letter-heading">
+
+        {% if letter.date %}
+
+            <div class="letter-date">
+                {{ letter.date | escape }}
+            </div>
+
+        {% endif %}
+
+        {% if letter.location %}
+
+            <div class="letter-location">
+                {{ letter.location | escape }}
+            </div>
+
+        {% endif %}
+
+    </header>
+
+
+    {% comment %}
+    Display the opening greeting.
+    {% endcomment %}
+
+    {% if letter.salutation %}
+
+        <p class="letter-salutation">
+            {{ letter.salutation | escape }}
+        </p>
+
+    {% endif %}
+
+
+    {% comment %}
+    Convert the letter body from Markdown
+    into formatted HTML paragraphs.
+    {% endcomment %}
+
+    <div class="letter-body">
+        {{ letter.body | markdownify }}
+    </div>
+
+
+    {% comment %}
+    Display the closing sentiment.
+    {% endcomment %}
+
+    {% if letter.closing %}
+
+        <p class="letter-closing">
+            {{ letter.closing | escape }}
+        </p>
+
+    {% endif %}
+
+
+    {% comment %}
+    Display the author's signature.
+    {% endcomment %}
+
+    {% if letter.signature %}
+
+        <p class="letter-signature">
+            {{ letter.signature | escape }}
+        </p>
+
+    {% endif %}
+
+</article>

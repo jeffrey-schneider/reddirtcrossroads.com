@@ -1,0 +1,81 @@
+
+{% for character in site.data.characters %}
+
+<section
+    class="chronicle-spread"
+    id="chapter-{{ character.id }}"
+    data-character-id="{{ character.id }}"
+    hidden>
+
+    <div class="scrapbook-page left-page">
+
+        <div class="chapter-portrait">
+
+            <div class="portrait-mount">
+
+                <img
+                    src="{{ '/assets/images/chronicle/portraits/' | append: character.portrait | relative_url }}"
+                    alt="{{ character.name }}">
+
+                <span class="photo-corner top-left"></span>
+                <span class="photo-corner top-right"></span>
+                <span class="photo-corner bottom-left"></span>
+                <span class="photo-corner bottom-right"></span>
+
+            </div>
+
+            <p class="portrait-caption">
+                {{ character.name }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="book-spine"></div>
+
+    <div class="scrapbook-page right-page">
+
+        <div class="chapter-introduction">
+
+            <p class="chapter-number">
+                Chapter {{ forloop.index }}
+            </p>
+
+            <h1>{{ character.name }}</h1>
+
+            <div class="chapter-divider"></div>
+
+            <p class="character-residence">
+                {{ character.residence }}
+            </p>
+
+            <p class="character-subtitle">
+                {{ character.subtitle }}
+            </p>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+{% assign chapter_data = site.data.chapters[character.id] %}
+
+{% for spread_id in chapter_data.index.spreads %}
+
+    {% assign current_spread = chapter_data[spread_id] %}
+
+    {% if current_spread %}
+
+        {% include chronicle-spread.html
+            character=character
+            spread=current_spread
+            spread_id=spread_id %}
+
+    {% endif %}
+
+{% endfor %}
+
+{% endfor %}

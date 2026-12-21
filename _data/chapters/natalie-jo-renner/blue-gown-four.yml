@@ -1,0 +1,57 @@
+
+# =========================================
+# The Red Dirt Crossroads Chronicle
+# Character: Natalie Jo Renner
+# Collection: The Blue Gown
+#
+# Purpose:
+#   Display four photographs across
+#   two scrapbook pages.
+# =========================================
+
+title: The Blue Gown
+
+# Override the system default layout.
+
+layout: four-photo
+
+
+# Left scrapbook page.
+# Photographs appear in the order listed.
+
+left:
+
+  - image: pre-arrest/blue-gown/500.png
+    caption: "Jeff is a wizard."
+
+  - image: pre-arrest/blue-gown/600.png
+
+    # Fold multiple source lines into
+    # a continuous paragraph.
+
+    caption: >-
+      The four-photo layout is designed
+      for two photographs per page, and its
+      dimensions may require minor adjustments
+      after we see your actual photographs
+      rendered in Firefox. I have not executed
+      the new template against your local
+      Jekyll installation.
+
+
+# Right scrapbook page.
+# Photographs appear in the order listed.
+
+right:
+
+  - image: pre-arrest/blue-gown/700.png
+    caption: "from the right side"
+
+  - image: pre-arrest/blue-gown/800.png
+
+    # Another example of a folded caption.
+
+    caption: >-
+      We are not only building a publishing
+      engine now; we are building a documented,
+      maintainable publishing engine.

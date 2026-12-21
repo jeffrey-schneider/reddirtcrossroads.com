@@ -1,0 +1,51 @@
+# =========================================
+# The Red Dirt Crossroads Chronicle
+# Character: Natalie Jo Renner
+# Collection: Personal Correspondence
+#
+# Purpose:
+#   Demonstrate the photo-and-letter layout.
+#
+# This letter is temporary test content.
+# =========================================
+
+title: A Letter from Natalie
+
+layout: photo-and-letter
+
+
+# Left scrapbook page.
+# Reuse the existing photograph renderer.
+
+left:
+  image: pre-arrest/blue-gown/natalie-green.png
+  caption: Natalie Jo Renner
+
+
+# Right scrapbook page.
+# Personal correspondence.
+
+letter:
+
+  date: "Sunday Evening"
+
+  location: "Oklahoma"
+
+  salutation: "My dearest Jeff,"
+
+  # The literal block scalar preserves
+  # paragraph breaks in the letter body.
+
+  body: |-
+    I have been thinking about home and
+    all the little things I once took
+    for granted.
+
+    There is so much I want to tell you
+    when we are together again.
+
+    Until then, I will keep writing.
+
+  closing: "All my love,"
+
+  signature: Natalie

@@ -1,0 +1,40 @@
+
+<section
+    class="chronicle-contents"
+    id="chronicle-contents"
+    hidden>
+
+    <h1>The People of Red Dirt Crossroads</h1>
+
+    <div class="character-grid">
+
+        {% for character in site.data.characters %}
+
+        <button
+            type="button"
+            class="character-entry character-link"
+            data-chapter="{{ character.id }}"
+            aria-label="Open chapter for {{ character.name }}">
+
+            <div class="portrait-mount">
+
+                <img
+                    src="{{ '/assets/images/chronicle/portraits/' | append: character.portrait | relative_url }}"
+                    alt="{{ character.name }}">
+
+                <span class="photo-corner top-left"></span>
+                <span class="photo-corner top-right"></span>
+                <span class="photo-corner bottom-left"></span>
+                <span class="photo-corner bottom-right"></span>
+
+            </div>
+
+            <h2>{{ character.name }}</h2>
+
+        </button>
+
+        {% endfor %}
+
+    </div>
+
+</section>

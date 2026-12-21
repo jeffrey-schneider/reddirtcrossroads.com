@@ -1,0 +1,42 @@
+
+{% assign photo = include.photo %}
+
+{% assign alignment = photo.alignment
+    | default: site.chronicle.default_alignment %}
+
+{% if photo.photo_corners == nil %}
+    {% assign show_corners = site.chronicle.default_photo_corners %}
+{% else %}
+    {% assign show_corners = photo.photo_corners %}
+{% endif %}
+
+{% assign caption_style = photo.caption_style
+    | default: site.chronicle.default_caption_style %}
+
+{% assign image_directory = photo.directory
+    | default: include.directory %}
+
+<figure class="scrapbook-photo alignment-{{ alignment }}">
+
+    <div class="portrait-mount">
+
+        <img
+            src="{{ image_directory | append: photo.image | relative_url }}"
+            alt="{{ photo.caption | escape }}">
+
+        {% if show_corners %}
+            <span class="photo-corner top-left"></span>
+            <span class="photo-corner top-right"></span>
+            <span class="photo-corner bottom-left"></span>
+            <span class="photo-corner bottom-right"></span>
+        {% endif %}
+
+    </div>
+
+    {% if photo.caption %}
+        <figcaption class="caption-{{ caption_style }}">
+            {{ photo.caption }}
+        </figcaption>
+    {% endif %}
+
+</figure>

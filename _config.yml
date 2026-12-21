@@ -1,6 +1,14 @@
 title: Red Dirt Crossroads
 description: Stories from places where lives change direction.
-author: Jeffrey Schneider
+author: Brock Lee Chestnut
 
 url: "https://reddirtcrossroads.com"
 baseurl: ""
+
+# Chronicle Publishing Configuration
+
+chronicle:
+  default_layout: two-photo
+  default_alignment: center
+  default_photo_corners: true
+  default_caption_style: handwritten

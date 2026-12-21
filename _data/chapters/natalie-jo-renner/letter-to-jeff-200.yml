@@ -1,0 +1,241 @@
+# =========================================
+# The Red Dirt Crossroads Chronicle
+# Character: Natalie Jo Renner
+# Collection: Personal Correspondence
+#
+# Purpose:
+#   Demonstrate the photo-and-letter layout.
+#
+# This letter is temporary test content.
+# =========================================
+
+title: A Letter from Natalie
+
+layout: photo-and-letter
+
+
+# Left scrapbook page.
+# Reuse the existing photograph renderer.
+
+left:
+  image: confinement/natalie-arrives-at-tillman.png
+  caption: >-
+    Natalie Jo Renner sitting in the holding shell awaiting cell assignment.
+
+
+# Right scrapbook page.
+# Personal correspondence.
+
+
+# =========================================
+# Extended correspondence test
+#
+# Testing objectives:
+#   Paragraph spacing
+#   Automatic word wrapping
+#   Internal vertical scrolling
+#   Markdown formatting
+#   Signature placement
+#   Consistent book dimensions
+# =========================================
+
+letter:
+
+  date: "Sunday Evening"
+
+  location: "Tillman County Detention Center"
+
+  salutation: "My dearest Jeff,"
+
+  body: |-
+    I have been sitting here for nearly an hour,
+    trying to decide how to begin this letter.
+    You would probably laugh if you knew how many
+    times I have started over. There are so many
+    things I want to tell you, and somehow none
+    of the words seem quite adequate.
+
+    I thought about our kitchen this morning.
+    Not the kitchen itself, really, but the way
+    the sunlight comes through the window while
+    you are standing at the counter making coffee.
+    I never realized how much happiness could be
+    contained in such an ordinary moment.
+
+    Do you remember the Saturday morning when
+    we decided to repaint the kitchen? We spent
+    nearly two hours looking at paint samples,
+    only to discover that neither of us could
+    distinguish ivory from ecru. I would give
+    almost anything to have that ridiculous
+    conversation with you again.
+
+    There are things about being here that I
+    cannot adequately explain. The days seem
+    extraordinarily long, yet the weeks somehow
+    disappear. I find myself measuring time by
+    meals, letters, and the possibility of
+    hearing your voice.
+
+    I miss being able to ask you a question
+    without first considering when I might
+    receive an answer. I miss hearing your
+    footsteps in the hallway. I even miss
+    finding your coffee cup in places where
+    coffee cups have absolutely no business
+    being.
+
+    Please do not interpret this as a request
+    for sympathy. I know why I am here. I have
+    had considerable time to think about the
+    decisions that brought me to this place,
+    and I suspect I will have considerably
+    more time before I return home.
+
+    **What frightens me most is the possibility
+    that you will become accustomed to my absence.**
+
+    I wonder whether you still sleep on your
+    side of the bed. I wonder whether you still
+    leave the porch light on in the evening.
+    I wonder whether you occasionally turn
+    toward the passenger seat while driving,
+    expecting me to be sitting there.
+
+    Yesterday, one of the women asked me why
+    I write to you every day. I told her that
+    sixteen years of marriage cannot possibly
+    be summarized in one weekly letter.
+
+    She laughed.
+
+    I did not.
+
+    There are sixteen years of conversations,
+    holidays, disagreements, quiet evenings,
+    unexpected adventures, and thousands of
+    ordinary moments that belong exclusively
+    to us.
+
+    I have been making a mental list of things
+    I want to do when I come home. You might
+    find some of them surprisingly unremarkable.
+
+    I want to go grocery shopping with you.
+
+    I want to sit beside you on the porch
+    during a summer thunderstorm.
+
+    I want to spend an entire Sunday morning
+    in my pajamas because I have chosen to,
+    rather than because someone has told me
+    what I must wear.
+
+    I want to open our front door.
+
+    I want to close it behind us.
+
+    And I want to know that I can open it
+    again whenever I wish.
+
+    Freedom is a rather extraordinary thing
+    when you begin examining its smallest
+    components.
+
+    I have also been thinking about the woman
+    I was before all of this happened. She was
+    so certain of herself. She believed that
+    every difficult situation could be resolved
+    through determination, negotiation, or
+    another carefully constructed plan.
+
+    I am beginning to understand how much
+    she failed to appreciate.
+
+    You were never another item on my calendar.
+    You were never supposed to be something
+    I attended to after everything else had
+    been accomplished.
+
+    You were my husband.
+
+    *You are my husband.*
+
+    I hope that distinction still means as
+    much to you as it does to me.
+
+    When you come to visit again, please tell
+    me about your week. Tell me about work.
+    Tell me what you had for dinner. Tell me
+    about the weather in Mustang. Tell me
+    whether the grass needs cutting.
+
+    You do not need to entertain me with
+    extraordinary stories. Right now, your
+    ordinary life is the most fascinating
+    subject in the world.
+
+    I want to hear about the things that
+    would never have seemed important enough
+    to mention before.
+
+    I want to feel, even for a few minutes,
+    that I am still part of that world.
+
+    There is another thing I should tell you.
+    I have not stopped imagining our future.
+    Sometimes it is difficult to do so, but
+    I refuse to abandon the possibility of
+    sitting across from you at our kitchen
+    table again.
+
+    Perhaps we will finally settle the
+    question of ivory versus ecru.
+
+    Perhaps you will surprise me and paint
+    the entire kitchen before I return.
+
+    Knowing you, I suspect you will have
+    researched seventeen different shades
+    of white and constructed a spreadsheet
+    comparing their respective advantages.
+
+    And knowing me, I will probably choose
+    whichever one you recommended first.
+
+    I am smiling as I write that.
+
+    It feels good to smile.
+
+    I cannot promise that every day between
+    now and my return will be easy. Some days
+    will undoubtedly be more difficult than
+    others. There will be evenings when I
+    struggle to find anything worth writing.
+
+    But I will write anyway.
+
+    Tomorrow, I will begin another letter.
+    The following day, I will begin another.
+    And I will continue until the day comes
+    when I can put down this pencil and tell
+    you these things myself.
+
+    Until that day, please take care of
+    yourself. Eat properly. Get enough sleep.
+    Remember that coffee is not a complete
+    breakfast, regardless of how convincingly
+    you argue otherwise.
+
+    And when you turn off the lights tonight,
+    remember that somewhere in southwestern
+    Oklahoma, your wife is thinking about you.
+
+    **I love you, Jeffrey Renner.**
+
+    I look forward to the day when I no
+    longer have to write those words on paper.
+
+  closing: "With all my love, always,"
+
+  signature: Natalie Jo Renner

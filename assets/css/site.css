@@ -288,3 +288,119 @@ footer {
     font-style: italic;
     color: var(--rdc-deep-rust);
 }
+
+
+/* ========================================
+   THE RED DIRT CROSSROADS CHRONICLE
+   ======================================== */
+
+.chronicle {
+    text-align: center;
+    margin: 1.5rem 0;
+}
+
+.chronicle-book {
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 8px;
+
+    box-shadow:
+        6px 8px 18px rgba(0, 0, 0, 0.45);
+
+    transition: box-shadow 0.3s ease;
+}
+
+.chronicle-book img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.chronicle-book:hover {
+    box-shadow:
+        8px 12px 24px rgba(0, 0, 0, 0.55);
+}
+
+.chronicle-book:focus-visible {
+    outline: 3px solid #9b4529;
+    outline-offset: 5px;
+}
+
+.chronicle-caption {
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: #71301f;
+}
+
+.chronicle-instructions {
+    font-size: 0.85rem;
+    color: #72765d;
+}
+
+/* Chronicle presentation refinements */
+
+.chronicle {
+    text-align: center;
+}
+
+.chronicle-book {
+    display: block;
+    margin: 0 auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 6px 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+.chronicle-caption {
+    text-align: center;
+    font-style: italic;
+    margin-top: 1.5rem;
+}
+
+.chronicle-instructions {
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.image-credit {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #666;
+    line-height: 1.5;
+    margin-top: 1.5rem;
+}
+
+/* Site-wide footer */
+
+.site-footer {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 15px 20px;
+    box-sizing: border-box;
+
+    background: rgba(233, 221, 197, 0.90);
+
+    text-align: center;
+    font-size: 0.75rem;
+    color: #71301f;
+}
+
+.site-footer p {
+    margin: 4px 0;
+}
+
+.site-footer a {
+    color: inherit;
+    text-decoration: underline;
+}

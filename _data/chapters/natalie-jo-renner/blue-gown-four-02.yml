@@ -1,0 +1,55 @@
+
+# =========================================
+# The Red Dirt Crossroads Chronicle
+# Character: Natalie Jo Renner
+# Collection: The Blue Gown
+#
+# Purpose:
+#   Display four photographs across
+#   two scrapbook pages.
+# =========================================
+
+title: The Blue Gown
+
+# Override the system default layout.
+
+layout: four-photo
+
+
+# Left scrapbook page.
+# Photographs appear in the order listed.
+
+left:
+
+  - image: pre-arrest/blue-gown/100.png
+    caption: >-
+      When he gets back, you better make up
+      your mind to dump him or I'll call Jeff.
+
+  - image: pre-arrest/blue-gown/200.png
+
+    # Fold multiple source lines into
+    # a continuous paragraph.
+
+    caption: >-
+      Loretta, no don't call him. Please don't 
+      call Jeff.
+
+
+# Right scrapbook page.
+# Photographs appear in the order listed.
+
+right:
+
+  - image: pre-arrest/blue-gown/300.png
+    caption: >- 
+      Loretta does not get through. Natalie is not
+      sure whether she should leave Dylan behind.
+
+  - image: pre-arrest/blue-gown/400.png
+
+    # Another example of a folded caption.
+
+    caption: >-
+      She decides. Dylan is here, now. Loretta needs 
+      to get used to it.

@@ -1,0 +1,25 @@
+# =========================================
+# The Red Dirt Crossroads Chronicle
+# Collection: Panoramic Photographs
+#
+# Temporary Book Two photograph.
+#
+# Testing objectives:
+#   Panoramic photograph rendering
+#   Center seam
+#   Photograph mounting corners
+#   Caption placement
+# =========================================
+
+title: Expediting Company
+
+layout: panoramic
+
+center_seam: true
+
+photo:
+  image: panorama-shots/expediting-company.png
+
+  caption: >-
+    Expediting Company.
+    Panoramic layout demonstration.
