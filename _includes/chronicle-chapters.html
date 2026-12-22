@@ -1,4 +1,3 @@
-
 {% comment %}
 =========================================================
 The Red Dirt Crossroads Chronicle
@@ -6,173 +5,171 @@ File: _includes/chronicle-chapters.html
 Version: 2.2
 
 Purpose:
-    Generate character chapter opening pages,
-    chapter contents, and associated scrapbook spreads.
+Generate character chapter opening pages,
+chapter contents, and associated scrapbook spreads.
 
 Data Sources:
-    _data/characters.yml
-    _data/chapters/<character-id>/index.yml
+_data/characters.yml
+_data/chapters/<character-id>/index.yml
     _data/chapters/<character-id>/<spread-id>.yml
 
-Maintenance:
-    Chapter contents and spread sequence are generated
-    automatically from each character's index.yml.
+            Maintenance:
+            Chapter contents and spread sequence are generated
+            automatically from each character's index.yml.
 
-    No modifications to this file are required when
-    inserting, deleting, or reordering spreads.
-=========================================================
-{% endcomment %}
-
-{% for character in site.data.characters %}
-
-{% assign chapter_data = site.data.chapters[character.id] %}
-
-<section
-    class="chronicle-spread chapter-opening"
-    id="chapter-{{ character.id }}"
-    data-character-id="{{ character.id }}"
-    hidden>
-
-    {% comment %}
-    LEFT PAGE: Character portrait
-    {% endcomment %}
-
-    <div class="scrapbook-page left-page">
-
-        <div class="chapter-portrait">
-
-            <div class="portrait-mount">
-
-                <img
-                    src="{{ '/assets/images/chronicle/portraits/' | append: character.portrait | relative_url }}"
-                    alt="{{ character.name | escape }}">
-
-                <span class="photo-corner top-left"></span>
-                <span class="photo-corner top-right"></span>
-                <span class="photo-corner bottom-left"></span>
-                <span class="photo-corner bottom-right"></span>
-
-            </div>
-
-            <p class="portrait-caption">
-                {{ character.name }}
-            </p>
-
-        </div>
-
-    </div>
-
-    <div class="book-spine"></div>
-
-    {% comment %}
-    RIGHT PAGE: Stationary header and scrollable contents
-    {% endcomment %}
-
-    <div class="scrapbook-page right-page">
-
-        <div class="chapter-introduction">
-
-            {% comment %}
-            Stationary chapter header
+            No modifications to this file are required when
+            inserting, deleting, or reordering spreads.
+            =========================================================
             {% endcomment %}
 
-            <div class="chapter-header">
+            {% for character in site.data.characters %}
 
-                <p class="chapter-number">
-                    Chapter {{ forloop.index }}
-                </p>
+            {% assign chapter_data = site.data.chapters[character.id] %}
 
-                <h1>{{ character.name }}</h1>
+            <section class="chronicle-spread chapter-opening" id="chapter-{{ character.id }}"
+                data-character-id="{{ character.id }}" hidden>
 
-                <p class="character-residence">
-                    {{ character.residence }}
-                </p>
+                {% comment %}
+                LEFT PAGE: Character portrait
+                {% endcomment %}
 
-                <p class="character-subtitle">
-                    {{ character.subtitle }}
-                </p>
+                <div class="scrapbook-page left-page">
 
-                <div class="chapter-divider"></div>
+                    <div class="chapter-portrait">
 
-                <h2 class="chapter-contents-heading">
-                    Chapter Contents
-                </h2>
+                        <div class="portrait-mount">
 
-            </div>
+                            <img src="{{ '/assets/images/chronicle/portraits/' | append: character.portrait | relative_url }}"
+                                alt="{{ character.name | escape }}">
+
+                            <span class="photo-corner top-left"></span>
+                            <span class="photo-corner top-right"></span>
+                            <span class="photo-corner bottom-left"></span>
+                            <span class="photo-corner bottom-right"></span>
+
+                        </div>
+
+                        <p class="portrait-caption">
+                            {{ character.name }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="book-spine"></div>
+
+                {% comment %}
+                RIGHT PAGE: Stationary header and scrollable contents
+                {% endcomment %}
+
+                <div class="scrapbook-page right-page">
+
+                    <div class="chapter-introduction">
+
+                        {% comment %}
+                        Stationary chapter header
+                        {% endcomment %}
+
+                        <div class="chapter-header">
+
+                            <p class="chapter-number">
+                                Chapter {{ forloop.index }}
+                            </p>
+
+                            <h1>{{ character.name }}</h1>
+
+                            <p class="character-residence">
+                                {{ character.residence }}
+                            </p>
+
+                            <p class="character-subtitle">
+                                {{ character.subtitle }}
+                            </p>
+
+                            <div class="chapter-divider"></div>
+
+                            <h2 class="chapter-contents-heading">
+                                Chapter Contents
+                            </h2>
+
+                        </div>
+
+                        {% comment %}
+                        Scrollable chapter contents.
+
+                        Use the same publication index as the
+                        sequential navigation system.
+
+                        Only existing, registered spreads appear.
+                        {% endcomment %}
+
+                        <div class="chapter-contents-list" tabindex="0" aria-label="Chapter contents">
+
+                            {% assign published_count = 0 %}
+
+                            <ol class="chapter-spread-list">
+
+                                {% for spread_id in chapter_data.index.spreads %}
+
+                                {% assign current_spread = chapter_data[spread_id] %}
+
+                                {% if current_spread %}
+
+                                {% assign published_count = published_count | plus: 1 %}
+
+                                <li class="chapter-spread-entry">
+
+                                    <button type="button" class="chapter-spread-link"
+                                        data-target="spread-{{ character.id }}-{{ spread_id }}">
+
+                                        {{ current_spread.title | default: spread_id | escape }}
+
+                                    </button>
+
+                                </li>
+
+                                {% endif %}
+
+                                {% endfor %}
+
+                            </ol>
+
+                            {% if published_count == 0 %}
+
+                            <p class="chapter-contents-empty">
+                                No entries have been published
+                                for this chapter.
+                            </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
 
             {% comment %}
-            Scrollable chapter contents.
-
-            Use the same publication index as the
-            sequential navigation system.
-
-            Only existing, registered spreads appear.
+            Generate the actual scrapbook spreads in the
+            sequence established by the publication index.
             {% endcomment %}
 
-            <div class="chapter-contents-list"
-                 tabindex="0"
-                 aria-label="Chapter contents">
+            {% for spread_id in chapter_data.index.spreads %}
 
-                {% assign published_count = 0 %}
+            {% assign current_spread = chapter_data[spread_id] %}
 
-                <ol class="chapter-spread-list">
+            {% if current_spread %}
 
-                    {% for spread_id in chapter_data.index.spreads %}
-
-                        {% assign current_spread = chapter_data[spread_id] %}
-
-                        {% if current_spread %}
-
-                            {% assign published_count = published_count | plus: 1 %}
-
-                            <li class="chapter-spread-entry"
-                                data-target="spread-{{ character.id }}-{{ spread_id }}">
-
-                                {{ current_spread.title | default: spread_id | escape }}
-
-                            </li>
-
-                        {% endif %}
-
-                    {% endfor %}
-
-                </ol>
-
-                {% if published_count == 0 %}
-
-                    <p class="chapter-contents-empty">
-                        No entries have been published
-                        for this chapter.
-                    </p>
-
-                {% endif %}
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-{% comment %}
-Generate the actual scrapbook spreads in the
-sequence established by the publication index.
-{% endcomment %}
-
-{% for spread_id in chapter_data.index.spreads %}
-
-    {% assign current_spread = chapter_data[spread_id] %}
-
-    {% if current_spread %}
-
-        {% include chronicle-spread.html
+            {% include chronicle-spread.html
             character=character
             spread=current_spread
             spread_id=spread_id %}
 
-    {% endif %}
+            {% endif %}
 
-{% endfor %}
+            {% endfor %}
 
-{% endfor %}
+            {% endfor %}

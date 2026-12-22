@@ -4,6 +4,29 @@ title: The Chronicle
 description: The Red Dirt Crossroads Chronicle
 ---
 
+{% comment %}
+=========================================================
+The Red Dirt Crossroads Chronicle
+File: chronicle/index.html
+Version: 2.2 - Stage 2
+
+Purpose:
+    Establish the Chronicle presentation and
+    provide client-side navigation.
+
+Navigation:
+    - Sequential page navigation
+    - Master table of contents
+    - Character chapter selection
+    - Direct scrapbook spread selection
+
+Maintenance:
+    The page sequence is generated automatically.
+    No changes to this file are required when
+    adding, deleting, or reordering spreads.
+=========================================================
+{% endcomment %}
+
 <section class="chronicle">
 
     <button
@@ -68,6 +91,10 @@ description: The Red Dirt Crossroads Chronicle
 
 <script>
 
+    /* =====================================
+       Establish DOM references
+       ===================================== */
+
     const book = document.getElementById("chronicle-book");
     const cover = document.getElementById("chronicle-cover");
     const contents = document.getElementById("chronicle-contents");
@@ -124,34 +151,36 @@ description: The Red Dirt Crossroads Chronicle
     ];
 
 
-    /* Automatically register every chapter */
+    /* Automatically register every chapter
+       and its associated scrapbook spreads. */
 
-    
-chapters.forEach(chapter => {
+    chapters.forEach(chapter => {
 
-    const isSpread =
-        chapter.classList.contains("scrapbook-spread");
+        const isSpread =
+            chapter.classList.contains("scrapbook-spread");
 
-    pages.push({
-        type: isSpread ? "spread" : "chapter",
+        pages.push({
 
-        id: chapter.dataset.characterId,
+            type: isSpread ? "spread" : "chapter",
 
-        title: isSpread
-            ? chapter.dataset.pageTitle
-            : chapter.querySelector("h1").textContent.trim(),
+            id: chapter.dataset.characterId,
 
-        element: chapter,
+            title: isSpread
+                ? chapter.dataset.pageTitle
+                : chapter.querySelector("h1").textContent.trim(),
 
-        instruction: isSpread
-            ? "Explore the memories of Red Dirt Crossroads."
-            : "Explore the people of Red Dirt Crossroads."
+            element: chapter,
+
+            instruction: isSpread
+                ? "Explore the memories of Red Dirt Crossroads."
+                : "Select an entry to explore this chapter."
+
+        });
+
     });
 
-});
 
-
-    /* Append the back cover */
+    /* Append the back cover. */
 
     pages.push({
 
@@ -163,6 +192,8 @@ chapters.forEach(chapter => {
 
     });
 
+
+    /* Establish the initial page position. */
 
     let currentPage = 0;
 
@@ -228,6 +259,9 @@ chapters.forEach(chapter => {
        Navigation functions
        ===================================== */
 
+
+    /* Navigate to a valid page index. */
+
     function goToPage(index) {
 
         if (index >= 0 && index < pages.length) {
@@ -241,6 +275,8 @@ chapters.forEach(chapter => {
     }
 
 
+    /* Advance one page. */
+
     function nextPage() {
 
         goToPage(currentPage + 1);
@@ -248,12 +284,16 @@ chapters.forEach(chapter => {
     }
 
 
+    /* Return to the previous page. */
+
     function previousPage() {
 
         goToPage(currentPage - 1);
 
     }
 
+
+    /* Open the master table of contents. */
 
     function openContents() {
 
@@ -268,12 +308,40 @@ chapters.forEach(chapter => {
     }
 
 
+    /* Open a character's chapter introduction. */
+
     function openChapter(characterId) {
 
         const index = pages.findIndex(
 
             page => page.type === "chapter"
                  && page.id === characterId
+
+        );
+
+        goToPage(index);
+
+    }
+
+
+    /* =====================================
+       VERSION 2.2 - Direct spread navigation
+
+       Locate a scrapbook spread using its
+       unique HTML element identifier.
+
+       Duplicate spread titles are permitted
+       because navigation uses identifiers,
+       not displayed titles.
+       ===================================== */
+
+    function openSpread(targetId) {
+
+        const index = pages.findIndex(
+
+            page => page.type === "spread"
+                 && page.element
+                 && page.element.id === targetId
 
         );
 
@@ -295,6 +363,9 @@ chapters.forEach(chapter => {
     contentsButton.addEventListener("click", openContents);
 
 
+    /* Master table of contents:
+       Register character portrait buttons. */
+
     document.querySelectorAll(".character-link")
         .forEach(link => {
 
@@ -306,6 +377,25 @@ chapters.forEach(chapter => {
 
         });
 
+
+    /* Chapter table of contents:
+       Register individual spread buttons. */
+
+    document.querySelectorAll(".chapter-spread-link")
+        .forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                openSpread(this.dataset.target);
+
+            });
+
+        });
+
+
+    /* =====================================
+       Initialize the Chronicle
+       ===================================== */
 
     displayPage();
 
