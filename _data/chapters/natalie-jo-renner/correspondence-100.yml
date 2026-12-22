@@ -1,0 +1,92 @@
+# =========================================
+# The Red Dirt Crossroads Chronicle
+# Collection: Correspondence
+#
+# Layout: letter-and-letter
+#
+# Test correspondence between Natalie
+# and Jeff during her confinement.
+# =========================================
+
+title: Letters Across the Miles
+
+layout: letter-and-letter
+
+left:
+  title: Natalie to Jeff
+
+  date: "Sunday Evening"
+
+  location: Tillman County Detention Center
+
+  salutation: "My dearest Jeff,"
+
+  body: |-
+    I have been thinking about our kitchen
+    again today.
+
+    It seems such a peculiar thing to miss,
+    considering everything else that I have
+    lost for the moment.
+
+    I miss hearing you make coffee in the
+    morning. I miss the sound of your
+    footsteps coming down the hallway.
+
+    I even miss your insistence that the
+    dishwasher has a correct loading
+    procedure.
+
+    Please do not misunderstand me.
+    I still think you are wrong about
+    the dishwasher.
+
+    But I would give almost anything to
+    stand beside you in that kitchen
+    tonight and argue about it.
+
+    Sixteen years, Jeff.
+
+    I never appreciated how much of our
+    marriage was contained in those
+    ordinary little moments.
+
+    I do now.
+
+  closing: "With all my love,"
+
+  signature: Natalie
+
+
+right:
+  title: Jeff to Natalie
+
+  date: "Monday Evening"
+
+  location: Mustang, Oklahoma
+
+  salutation: "My dearest Natalie,"
+
+  body: |-
+    Your letter arrived today.
+
+    For the record, there is absolutely
+    a correct way to load a dishwasher.
+
+    We can resume that discussion when
+    you come home.
+
+    The kitchen is much quieter these
+    days. I still make coffee every
+    morning, although I seem to make
+    more than I need.
+
+    I read your letters every evening.
+
+    Some of them I read twice.
+
+    Keep writing, sweetheart.
+
+  closing: "All my love,"
+
+  signature: Jeff

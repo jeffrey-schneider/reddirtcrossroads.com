@@ -1,1 +1,50 @@
+spreads: []# =================================================
+# The Red Dirt Crossroads Chronicle
+# Chapter Publication Index
+# Character: Loretta Sinclair
+#
+# Purpose:
+#     Control the publication and display sequence
+#     of spreads within this character's chapter.
+#
+# Publishing Instructions:
+#     INSERT:
+#         Add a spread identifier to the list.
+#         Do not include the .yml extension.
+#
+#     REORDER:
+#         Move entries into the desired sequence.
+#
+#     UNPUBLISH:
+#         Comment out an entry using #.
+#         The source YAML and photographs remain
+#         intact.
+#
+#     REPUBLISH:
+#         Remove the comment character.
+#
+#     DELETE:
+#         Remove the entry from this list.
+#         Delete associated source files only
+#         if they are no longer required.
+#
+#     EMPTY CHAPTER:
+#         Use spreads: [] when no spreads
+#         are published.
+#
+# VS Code Shortcut:
+#     Ctrl+/ toggles comments on selected lines.
+#
+# Important:
+#     Use spaces rather than tabs.
+#     Each identifier must match its YAML filename.
+#     List order determines publication order.
+#
+#     Chapter contents and sequential navigation
+#     are generated automatically.
+#
+#     Unpublishing is not a privacy control.
+#     Public image URLs may remain accessible.
+# =================================================
+
 spreads: []

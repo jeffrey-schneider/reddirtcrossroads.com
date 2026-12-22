@@ -1,0 +1,35 @@
+
+# =========================================
+# The Red Dirt Crossroads Chronicle
+# Collection: The Blue Gown
+#
+# Layout: six-photo
+#
+# Three photographs on each scrapbook page.
+# =========================================
+
+title: The Blue Gown
+
+layout: six-photo
+
+left:
+  - image: pre-arrest/blue-gown/100.png
+    caption: Photograph One
+
+  - image: pre-arrest/blue-gown/200.png
+    caption: Photograph Two
+
+  - image: pre-arrest/blue-gown/300.png
+    caption: >-
+      This is Photograph Three with a long caption 
+      to test the functionality.
+
+right:
+  - image: panorama-shots/northwestern-operations.png
+    caption: Photograph Four
+
+  - image: pre-arrest/blue-gown/500.png
+    caption: Photograph Five
+
+  - image: pre-arrest/blue-gown/600.png
+    caption: Photograph Six

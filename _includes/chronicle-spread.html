@@ -1,24 +1,29 @@
-
 {% comment %}
 =================================================
 File: chronicle-spread.html
 Project: The Red Dirt Crossroads Chronicle
 
 Purpose:
-    Render an individual scrapbook spread using
-    the layout specified in its YAML data file.
+Render an individual scrapbook spread using
+the layout specified in its YAML data file.
 
 Supported layouts:
-    two-photo
-    single-photo
-    four-photo
+two-photo
+single-photo
+four-photo
+photo-and-letter
+panoramic
+letter-and-letter
+six-photo
+
 
 System defaults:
-    Defined in _config.yml.
+Defined in _config.yml.
 
 Dependencies:
-    chronicle-photo.html
-    chronicle.css
+chronicle-photo.html
+chronicle-letter.html
+chronicle.css
 
 Each spread is independent of preceding spreads.
 =================================================
@@ -39,7 +44,7 @@ spread does not specify a layout.
 {% endcomment %}
 
 {% assign spread_layout = spread.layout
-    | default: site.chronicle.default_layout %}
+| default: site.chronicle.default_layout %}
 
 
 {% comment %}
@@ -48,8 +53,8 @@ using the character's unique identifier.
 {% endcomment %}
 
 {% assign image_directory = '/assets/images/chronicle/chapters/'
-    | append: include.character.id
-    | append: '/' %}
+| append: include.character.id
+| append: '/' %}
 
 
 {% comment %}
@@ -58,289 +63,403 @@ spread. JavaScript uses its attributes to
 identify and navigate to the spread.
 {% endcomment %}
 
-<section
-    class="chronicle-spread scrapbook-spread layout-{{ spread_layout }}"
-    id="spread-{{ include.character.id }}-{{ include.spread_id }}"
-    data-character-id="{{ include.character.id }}"
-    data-page-title="{{ spread.title | escape }}"
-    hidden>
+<section class="chronicle-spread scrapbook-spread layout-{{ spread_layout }}"
+    id="spread-{{ include.character.id }}-{{ include.spread_id }}" data-character-id="{{ include.character.id }}"
+    data-page-title="{{ spread.title | escape }}" hidden>
 
     {% case spread_layout %}
 
 
-        {% comment %}
-        =========================================
-        TWO-PHOTO LAYOUT
-        One photograph on each page.
-        =========================================
-        {% endcomment %}
+    {% comment %}
+    =========================================
+    TWO-PHOTO LAYOUT
+    One photograph on each page.
+    =========================================
+    {% endcomment %}
 
-        {% when 'two-photo' %}
+    {% when 'two-photo' %}
 
-            <div class="scrapbook-page left-page">
+    <div class="scrapbook-page left-page">
 
-                <h2 class="spread-title">
-                    {{ spread.title }}
-                </h2>
+        <h2 class="spread-title">
+            {{ spread.title }}
+        </h2>
 
-                {% if spread.left %}
+        {% if spread.left %}
 
-                    {% include chronicle-photo.html
-                        photo=spread.left
-                        directory=image_directory %}
+        {% include chronicle-photo.html
+        photo=spread.left
+        directory=image_directory %}
 
-                {% endif %}
+        {% endif %}
 
-            </div>
+    </div>
 
-            <div class="book-spine"></div>
+    <div class="book-spine"></div>
 
-            <div class="scrapbook-page right-page">
-
-                {% comment %}
-                Reserve space for the title without
-                displaying it on the right page.
-                {% endcomment %}
-
-                <h2 class="spread-title spread-title-placeholder"
-                    aria-hidden="true">
-                    {{ spread.title }}
-                </h2>
-
-                {% if spread.right %}
-
-                    {% include chronicle-photo.html
-                        photo=spread.right
-                        directory=image_directory %}
-
-                {% endif %}
-
-            </div>
-
+    <div class="scrapbook-page right-page">
 
         {% comment %}
-        =========================================
-        SINGLE-PHOTO LAYOUT
-        Photograph on the left.
-        Title and optional narrative on the right.
-        =========================================
+        Reserve space for the title without
+        displaying it on the right page.
         {% endcomment %}
 
-        {% when 'single-photo' %}
+        <h2 class="spread-title spread-title-placeholder" aria-hidden="true">
+            {{ spread.title }}
+        </h2>
 
-            <div class="scrapbook-page left-page">
+        {% if spread.right %}
 
-                {% if spread.left %}
+        {% include chronicle-photo.html
+        photo=spread.right
+        directory=image_directory %}
 
-                    {% include chronicle-photo.html
-                        photo=spread.left
-                        directory=image_directory %}
+        {% endif %}
 
-                {% endif %}
-
-            </div>
-
-            <div class="book-spine"></div>
-
-            <div class="scrapbook-page right-page">
-
-                <div class="chapter-introduction">
-
-                    <h1>{{ spread.title }}</h1>
-
-                    <div class="chapter-divider"></div>
-
-                    {% if spread.narrative %}
-
-                        <div class="spread-narrative">
-
-                            {{ spread.narrative | markdownify }}
-
-                        </div>
-
-                    {% endif %}
-
-                </div>
-
-            </div>
+    </div>
 
 
-        {% comment %}
-        =========================================
-        FOUR-PHOTO LAYOUT
-        Two photographs on each page.
+    {% comment %}
+    =========================================
+    SINGLE-PHOTO LAYOUT
+    Photograph on the left.
+    Title and optional narrative on the right.
+    =========================================
+    {% endcomment %}
 
-        Each page contains an ordered YAML list
-        of photographs.
-        =========================================
-        {% endcomment %}
+    {% when 'single-photo' %}
 
-        {% when 'four-photo' %}
+    <div class="scrapbook-page left-page">
 
-            <div class="scrapbook-page left-page">
+        {% if spread.left %}
 
-                <h2 class="spread-title">
-                    {{ spread.title }}
-                </h2>
+        {% include chronicle-photo.html
+        photo=spread.left
+        directory=image_directory %}
 
-                <div class="four-photo-grid">
+        {% endif %}
 
-                    {% for photograph in spread.left %}
+    </div>
 
-                        {% include chronicle-photo.html
-                            photo=photograph
-                            directory=image_directory %}
+    <div class="book-spine"></div>
 
-                    {% endfor %}
+    <div class="scrapbook-page right-page">
 
-                </div>
+        <div class="chapter-introduction">
+
+            <h1>{{ spread.title }}</h1>
+
+            <div class="chapter-divider"></div>
+
+            {% if spread.narrative %}
+
+            <div class="spread-narrative">
+
+                {{ spread.narrative | markdownify }}
 
             </div>
 
-            <div class="book-spine"></div>
+            {% endif %}
 
-            <div class="scrapbook-page right-page">
+        </div>
 
-                <h2 class="spread-title spread-title-placeholder"
-                    aria-hidden="true">
-                    {{ spread.title }}
-                </h2>
-
-                <div class="four-photo-grid">
-
-                    {% for photograph in spread.right %}
-
-                        {% include chronicle-photo.html
-                            photo=photograph
-                            directory=image_directory %}
-
-                    {% endfor %}
-
-                </div>
-
-            </div>
+    </div>
 
 
-        {% when 'photo-and-letter' %}
+    {% comment %}
+    =========================================
+    FOUR-PHOTO LAYOUT
+    Two photographs on each page.
 
-            {% comment %}
-            =========================================
-            PHOTO-AND-LETTER LAYOUT
+    Each page contains an ordered YAML list
+    of photographs.
+    =========================================
+    {% endcomment %}
 
-            Left page:
-                Spread title and mounted photograph.
+    {% when 'four-photo' %}
 
-            Right page:
-                Personal correspondence rendered
-                on simulated paper stationery.
+    <div class="scrapbook-page left-page">
 
-            Letter contents are supplied through
-            the individual YAML spread file.
-            =========================================
-            {% endcomment %}
+        <h2 class="spread-title">
+            {{ spread.title }}
+        </h2>
 
-            <div class="scrapbook-page left-page">
+        <div class="four-photo-grid">
 
-                <h2 class="spread-title">
-                    {{ spread.title }}
-                </h2>
+            {% for photograph in spread.left %}
 
-                {% if spread.left %}
+            {% include chronicle-photo.html
+            photo=photograph
+            directory=image_directory %}
 
-                    {% include chronicle-photo.html
-                        photo=spread.left
-                        directory=image_directory %}
+            {% endfor %}
 
-                {% endif %}
+        </div>
 
-            </div>
+    </div>
 
-            <div class="book-spine"></div>
+    <div class="book-spine"></div>
 
-            <div class="scrapbook-page right-page">
+    <div class="scrapbook-page right-page">
 
-                {% if spread.letter %}
+        <h2 class="spread-title spread-title-placeholder" aria-hidden="true">
+            {{ spread.title }}
+        </h2>
 
-                    {% include chronicle-letter.html
-                        letter=spread.letter %}
+        <div class="four-photo-grid">
 
-                {% endif %}
+            {% for photograph in spread.right %}
 
-            </div>
+            {% include chronicle-photo.html
+            photo=photograph
+            directory=image_directory %}
 
+            {% endfor %}
 
+        </div>
 
-        {% when 'panoramic' %}
-
-            {% comment %}
-            =========================================
-            PANORAMIC LAYOUT
-
-            A single photograph spans both pages
-            of the Chronicle.
-
-            Components:
-                Centered spread title
-                Panoramic photograph
-                Optional photograph caption
-                Optional simulated center seam
-
-            The existing photograph renderer
-            supplies the image and mounting corners.
-            =========================================
-            {% endcomment %}
-
-            <div class="panoramic-page">
-
-                <h2 class="spread-title">
-                    {{ spread.title }}
-                </h2>
-
-                {% if spread.photo %}
-
-                    <div class="panoramic-photo">
-
-                        {% include chronicle-photo.html
-                            photo=spread.photo
-                            directory=image_directory %}
-
-                    </div>
-
-                {% endif %}
-
-                {% unless spread.center_seam == false %}
-
-                    <div class="panoramic-seam"
-                         aria-hidden="true">
-                    </div>
-
-                {% endunless %}
-
-            </div>
+    </div>
 
 
-        {% comment %}
-        =========================================
-        UNSUPPORTED LAYOUT
+    {% when 'photo-and-letter' %}
 
-        Display a diagnostic message rather than
-        silently substituting an incorrect layout.
-        =========================================
-        {% endcomment %}
+    {% comment %}
+    =========================================
+    PHOTO-AND-LETTER LAYOUT
 
-        {% else %}
+    Left page:
+    Spread title and mounted photograph.
 
-            <div class="scrapbook-page left-page">
+    Right page:
+    Personal correspondence rendered
+    on simulated paper stationery.
 
-                <h2>{{ spread.title }}</h2>
+    Letter contents are supplied through
+    the individual YAML spread file.
+    =========================================
+    {% endcomment %}
 
-                <p>Unsupported layout: {{ spread_layout }}</p>
+    <div class="scrapbook-page left-page">
 
-            </div>
+        <h2 class="spread-title">
+            {{ spread.title }}
+        </h2>
 
-            <div class="book-spine"></div>
+        {% if spread.left %}
 
-            <div class="scrapbook-page right-page"></div>
+        {% include chronicle-photo.html
+        photo=spread.left
+        directory=image_directory %}
+
+        {% endif %}
+
+    </div>
+
+    <div class="book-spine"></div>
+
+    <div class="scrapbook-page right-page">
+
+        {% if spread.letter %}
+
+        {% include chronicle-letter.html
+        letter=spread.letter %}
+
+        {% endif %}
+
+    </div>
+
+
+
+    {% when 'panoramic' %}
+
+    {% comment %}
+    =========================================
+    PANORAMIC LAYOUT
+
+    A single photograph spans both pages
+    of the Chronicle.
+
+    Components:
+    Centered spread title
+    Panoramic photograph
+    Optional photograph caption
+    Optional simulated center seam
+
+    The existing photograph renderer
+    supplies the image and mounting corners.
+    =========================================
+    {% endcomment %}
+
+    <div class="panoramic-page">
+
+        <h2 class="spread-title">
+            {{ spread.title }}
+        </h2>
+
+        {% if spread.photo %}
+
+        <div class="panoramic-photo">
+
+            {% include chronicle-photo.html
+            photo=spread.photo
+            directory=image_directory %}
+
+        </div>
+
+        {% endif %}
+
+        {% unless spread.center_seam == false %}
+
+        <div class="panoramic-seam" aria-hidden="true">
+        </div>
+
+        {% endunless %}
+
+    </div>
+
+
+    {% when 'letter-and-letter' %}
+
+    {% comment %}
+    =========================================
+    LETTER AND LETTER LAYOUT
+
+    Displays two independent letters
+    on facing scrapbook pages.
+
+    Each letter has its own:
+    Page title
+    Date
+    Location
+    Salutation
+    Body
+    Closing
+    Signature
+    Vertical scrollbar
+
+    Dependencies:
+    chronicle-letter.html
+    chronicle.css
+    =========================================
+    {% endcomment %}
+
+    <div class="scrapbook-page left-page">
+
+        {% if spread.left.title %}
+        <h2 class="spread-title">
+            {{ spread.left.title }}
+        </h2>
+        {% endif %}
+
+        {% if spread.left %}
+        {% include chronicle-letter.html
+        letter=spread.left %}
+        {% endif %}
+
+    </div>
+
+    <div class="book-spine"></div>
+
+    <div class="scrapbook-page right-page">
+
+        {% if spread.right.title %}
+        <h2 class="spread-title">
+            {{ spread.right.title }}
+        </h2>
+        {% endif %}
+
+        {% if spread.right %}
+        {% include chronicle-letter.html
+        letter=spread.right %}
+        {% endif %}
+
+    </div>
+
+
+    {% when 'six-photo' %}
+
+    {% comment %}
+    =========================================
+    SIX-PHOTO LAYOUT
+
+    Three photographs on each page.
+
+    Each page contains an ordered YAML list
+    of photographs.
+
+    Dependencies:
+    chronicle-photo.html
+    chronicle.css
+
+    External book dimensions remain unchanged.
+    =========================================
+    {% endcomment %}
+
+    <div class="scrapbook-page left-page">
+
+        <h2 class="spread-title">
+            {{ spread.title }}
+        </h2>
+
+        <div class="six-photo-grid">
+
+            {% for photograph in spread.left %}
+
+            {% include chronicle-photo.html
+            photo=photograph
+            directory=image_directory %}
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <div class="book-spine"></div>
+
+    <div class="scrapbook-page right-page">
+
+        <h2 class="spread-title spread-title-placeholder" aria-hidden="true">
+            {{ spread.title }}
+        </h2>
+
+        <div class="six-photo-grid">
+
+            {% for photograph in spread.right %}
+
+            {% include chronicle-photo.html
+            photo=photograph
+            directory=image_directory %}
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    {% comment %}
+    =========================================
+    UNSUPPORTED LAYOUT
+
+    Display a diagnostic message rather than
+    silently substituting an incorrect layout.
+    =========================================
+    {% endcomment %}
+
+    {% else %}
+
+    <div class="scrapbook-page left-page">
+
+        <h2>{{ spread.title }}</h2>
+
+        <p>Unsupported layout: {{ spread_layout }} </p>
+
+    </div>
+
+    <div class="book-spine"></div>
+
+    <div class="scrapbook-page right-page"></div>
 
     {% endcase %}
 

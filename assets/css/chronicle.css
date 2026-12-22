@@ -993,4 +993,295 @@ html, body {
         width: 10px;
     }
 
+
 }
+
+/* =========================================
+   Chronicle - Navigation Button Refinement
+
+   Purpose:
+       Maintain identical Previous and Next
+       button dimensions.
+
+       Prevent text and arrows from wrapping.
+
+       Center the page indicator and
+       Contents button.
+   ========================================= */
+
+.chronicle-navigation #previous-page,
+.chronicle-navigation #next-page {
+    width: 100%;
+    height: 44px;
+
+    padding: 8px 10px;
+
+    white-space: nowrap;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+}
+
+.navigation-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+    min-width: 0;
+}
+
+#page-indicator {
+    width: 100%;
+    text-align: center;
+}
+
+.chronicle-navigation #contents-page {
+    width: 100%;
+    height: 36px;
+    padding: 6px 10px;
+}
+
+
+/* =========================================
+   Chronicle - Letter and Letter Layout
+
+   Purpose:
+       Display two independent letters
+       on facing scrapbook pages.
+
+   Dependencies:
+       chronicle-spread.html
+       chronicle-letter.html
+
+   Each letter scrolls independently.
+
+   External book dimensions and navigation
+   controls remain unchanged.
+   ========================================= */
+
+
+/* Establish identical page dimensions. */
+
+.layout-letter-and-letter {
+    grid-template-rows: minmax(0, 1fr);
+}
+
+
+/* Prepare both scrapbook pages
+   to accommodate scrollable stationery. */
+
+.layout-letter-and-letter .scrapbook-page {
+    justify-content: flex-start;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 20px;
+
+    overflow: hidden;
+}
+
+
+/* Reserve space for each letter title. */
+
+.layout-letter-and-letter .spread-title {
+    flex-shrink: 0;
+
+    margin: 0 0 16px;
+
+    text-align: center;
+}
+
+
+/* Reuse the existing stationery renderer.
+
+   Each letter occupies its own available
+   page area and scrolls independently. */
+
+.layout-letter-and-letter .chronicle-letter {
+    flex: 1 1 auto;
+
+    width: 100%;
+    max-width: 420px;
+
+    min-height: 0;
+    max-height: 100%;
+
+    margin: 0 auto;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+
+/* Smaller screen adjustments. */
+
+@media (max-width: 650px) {
+
+    .layout-letter-and-letter {
+        grid-template-rows: auto 12px auto;
+    }
+
+    .layout-letter-and-letter .scrapbook-page {
+        padding: 12px;
+    }
+
+    .layout-letter-and-letter .spread-title {
+        margin-bottom: 10px;
+    }
+
+    .layout-letter-and-letter .chronicle-letter {
+        flex: none;
+
+        max-height: 45vh;
+
+        padding: 16px;
+        font-size: 0.85rem;
+    }
+
+} /* End letter-and-letter media query */
+
+
+/* =========================================
+   Chronicle - Six Photograph Layout
+
+   Purpose:
+       Display three photographs vertically
+       on each scrapbook page.
+
+   Dependencies:
+       chronicle-spread.html
+       chronicle-photo.html
+
+   External book dimensions and navigation
+   controls remain unchanged.
+   ========================================= */
+
+
+/* Prepare the individual scrapbook pages. */
+
+.layout-six-photo {
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.layout-six-photo .scrapbook-page {
+    justify-content: flex-start;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 12px;
+
+    overflow-y: auto;
+}
+
+
+/* Reserve identical title areas. */
+
+.layout-six-photo .spread-title {
+    flex-shrink: 0;
+
+    margin: 0 0 10px;
+}
+
+
+/* Create three vertical photograph areas. */
+
+.six-photo-grid {
+    display: grid;
+
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, minmax(min-content, 1fr));
+
+    gap: 10px;
+
+    flex: 1;
+
+    min-height: 0;
+    width: 100%;
+}
+
+
+/* Center each photograph and its caption. */
+
+.layout-six-photo .scrapbook-photo {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    min-width: 0;
+}
+
+
+/* Fit the mount to the photograph. */
+
+.layout-six-photo .portrait-mount {
+    width: fit-content;
+    max-width: 90%;
+}
+
+
+/* Preserve original photograph proportions. */
+
+.layout-six-photo .scrapbook-photo img {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 11vh;
+
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+
+/* Smaller photograph mounting corners. */
+
+.layout-six-photo .photo-corner {
+    width: 10px;
+    height: 10px;
+}
+
+
+/* Conserve space while preserving readability. */
+
+.layout-six-photo .scrapbook-photo figcaption {
+    margin-top: 5px;
+
+    font-size: 0.75rem;
+    line-height: 1.3;
+
+    overflow-wrap: break-word;
+}
+
+
+/* Smaller screen adjustments. */
+
+@media (max-width: 650px) {
+
+    .layout-six-photo {
+        grid-template-rows: auto 12px auto;
+    }
+
+    .layout-six-photo .scrapbook-page {
+        padding: 10px;
+    }
+
+    .layout-six-photo .scrapbook-photo img {
+        max-height: 16vh;
+    }
+
+    .layout-six-photo .scrapbook-photo figcaption {
+        font-size: 0.75rem;
+    }
+
+} /* End six-photo media query */
