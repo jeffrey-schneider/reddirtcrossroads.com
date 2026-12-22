@@ -11,33 +11,27 @@ File: chronicle/index.html
 Version: 2.2 - Stage 2
 
 Purpose:
-    Establish the Chronicle presentation and
-    provide client-side navigation.
+Establish the Chronicle presentation and
+provide client-side navigation.
 
 Navigation:
-    - Sequential page navigation
-    - Master table of contents
-    - Character chapter selection
-    - Direct scrapbook spread selection
+- Sequential page navigation
+- Master table of contents
+- Character chapter selection
+- Direct scrapbook spread selection
 
 Maintenance:
-    The page sequence is generated automatically.
-    No changes to this file are required when
-    adding, deleting, or reordering spreads.
+The page sequence is generated automatically.
+No changes to this file are required when
+adding, deleting, or reordering spreads.
 =========================================================
 {% endcomment %}
 
 <section class="chronicle">
 
-    <button
-        type="button"
-        class="chronicle-book"
-        id="chronicle-book"
-        aria-label="Open the Chronicle">
+    <button type="button" class="chronicle-book" id="chronicle-book" aria-label="Open the Chronicle">
 
-        <img
-            id="chronicle-cover"
-            src="{{ '/assets/images/chronicle/cover.png' | relative_url }}"
+        <img id="chronicle-cover" src="{{ '/assets/images/chronicle/cover.png' | relative_url }}"
             alt="The Red Dirt Crossroads Chronicle front cover">
 
     </button>
@@ -46,9 +40,7 @@ Maintenance:
 
     {% include chronicle-chapters.html %}
 
-    <nav
-        class="chronicle-navigation"
-        aria-label="Chronicle navigation">
+    <nav class="chronicle-navigation" aria-label="Chronicle navigation">
 
         <button id="previous-page" type="button" disabled>
             &larr; Previous
@@ -62,6 +54,12 @@ Maintenance:
 
             <button id="contents-page" type="button">
                 Contents
+            </button>
+
+            <button id="chapter-contents-page" type="button" disabled>
+
+                Chapter Contents
+
             </button>
 
         </div>
@@ -114,6 +112,9 @@ Maintenance:
 
     const contentsButton =
         document.getElementById("contents-page");
+
+    const chapterContentsButton =
+        document.getElementById("chapter-contents-page");
 
     const pageIndicator =
         document.getElementById("page-indicator");
@@ -252,6 +253,12 @@ Maintenance:
         contentsButton.disabled =
             page.type === "contents";
 
+        /* Enable Chapter Contents only when
+viewing a scrapbook spread. */
+
+        chapterContentsButton.disabled =
+            page.type !== "spread";
+
     }
 
 
@@ -315,7 +322,7 @@ Maintenance:
         const index = pages.findIndex(
 
             page => page.type === "chapter"
-                 && page.id === characterId
+                && page.id === characterId
 
         );
 
@@ -340,12 +347,32 @@ Maintenance:
         const index = pages.findIndex(
 
             page => page.type === "spread"
-                 && page.element
-                 && page.element.id === targetId
+                && page.element
+                && page.element.id === targetId
 
         );
 
         goToPage(index);
+
+    }
+    /* =====================================
+   VERSION 2.2 - Chapter return navigation
+
+   Return to the chapter associated with
+   the currently displayed scrapbook spread.
+
+   Reuse the existing openChapter function.
+   ===================================== */
+
+    function openChapterContents() {
+
+        const page = pages[currentPage];
+
+        if (page.type === "spread") {
+
+            openChapter(page.id);
+
+        }
 
     }
 
@@ -361,6 +388,11 @@ Maintenance:
     previousButton.addEventListener("click", previousPage);
 
     contentsButton.addEventListener("click", openContents);
+
+    chapterContentsButton.addEventListener(
+        "click",
+        openChapterContents
+    );
 
 
     /* Master table of contents:
