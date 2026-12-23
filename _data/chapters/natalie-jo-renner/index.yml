@@ -48,7 +48,7 @@
 # =================================================
 
 spreads:
-  - sample-spread
+  #- sample-spread
   - friendship
   - orange-gown-100
   - orange-gown-200

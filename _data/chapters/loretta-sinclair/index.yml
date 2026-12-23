@@ -47,4 +47,9 @@ spreads: []# =================================================
 #     Public image URLs may remain accessible.
 # =================================================
 
-spreads: []
+spreads: 
+  - loretta-jeff-100
+  - loretta-jeff-200
+  - loretta-jeff-300
+  - four-photo
+  - six-photo

@@ -1,0 +1,35 @@
+
+# =========================================
+# The Red Dirt Crossroads Chronicle
+# Collection: Comparisons
+#
+# Layout: six-photo
+#
+# Three photographs on each scrapbook page.
+# =========================================
+
+title: Comparisons
+
+layout: six-photo
+
+left:
+  - image: with-jeff/tennis-outfit/500.png
+    caption: Photograph One
+
+  - image: with-jeff/tennis-outfit/600.png
+    caption: Photograph Two
+
+  - image: with-jeff/tennis-outfit/700.png
+    caption: >-
+      This is Photograph Three with a long caption 
+      to test the functionality.
+
+right:
+  - image: with-jeff/tennis-outfit/2750-intake.png
+    caption: Photograph Four
+
+  - image: with-jeff/tennis-outfit/3100-intake.png
+    caption: Photograph Five
+
+  - image: with-jeff/tennis-outfit/3200-intake.png
+    caption: Photograph Six

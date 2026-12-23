@@ -1,0 +1,51 @@
+# =========================================
+# The Red Dirt Crossroads Chronicle
+# Character: Loretta Sinclair
+# Collection: with-jeff
+#
+# Purpose:
+#   Display four photographs across
+#   two scrapbook pages.
+# =========================================
+
+title: Dessert
+
+# Override the system default layout.
+
+layout: four-photo
+
+
+# Left scrapbook page.
+# Photographs appear in the order listed.
+
+left:
+
+  - image: with-jeff/tennis-outfit/075.png
+    caption: >-
+      Things are looking up.
+
+  - image: with-jeff/tennis-outfit/100.png
+
+    # Fold multiple source lines into
+    # a continuous paragraph.
+
+    caption: >-
+      Jeff, come with me for dessert.      
+
+
+# Right scrapbook page.
+# Photographs appear in the order listed.
+
+right:
+
+  - image: with-jeff/tennis-outfit/200.png
+    caption: >- 
+      Loretta brings out the crumble while Jeff
+      starts to crumble.
+
+  - image: with-jeff/tennis-outfit/300.png
+
+    # Another example of a folded caption.
+
+    caption: >-
+      Loretta, it looks so good. Maybe in a little while.
