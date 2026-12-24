@@ -12,24 +12,27 @@ title: Comparisons
 
 layout: six-photo
 
-left:
+right:
   - image: with-jeff/tennis-outfit/500.png
-    caption: Photograph One
+    caption: >-
+      Come here, Jeff. Act like I am pretty and desireable.
 
   - image: with-jeff/tennis-outfit/600.png
-    caption: Photograph Two
+    caption: >-
+      Closer. You are still too far away.
 
   - image: with-jeff/tennis-outfit/700.png
     caption: >-
-      This is Photograph Three with a long caption 
-      to test the functionality.
+      Gotcha. Come over here and let me show you how I feel.
 
-right:
+left:
   - image: with-jeff/tennis-outfit/2750-intake.png
-    caption: Photograph Four
+    caption: Natalie gets a mugshot.
 
   - image: with-jeff/tennis-outfit/3100-intake.png
-    caption: Photograph Five
+    caption: >-
+      Escorted to temporary housing.
 
   - image: with-jeff/tennis-outfit/3200-intake.png
-    caption: Photograph Six
+    caption: >-
+      Left for the night.
