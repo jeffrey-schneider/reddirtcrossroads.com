@@ -1,4 +1,4 @@
-spreads: []# =================================================
+# =================================================
 # The Red Dirt Crossroads Chronicle
 # Chapter Publication Index
 # Character: Loretta Sinclair
@@ -45,6 +45,27 @@ spreads: []# =================================================
 #
 #     Unpublishing is not a privacy control.
 #     Public image URLs may remain accessible.
+#
+#
+#     CHAPTER CONTENTS VISIBILITY:
+#         Add the following optional property to
+#         an individual spread's YAML file:
+#
+#             show_in_contents: false
+#
+#         The spread remains published and accessible
+#         through Previous and Next navigation but
+#         does not appear in Chapter Contents.
+#
+#         Use true or omit the property to display
+#         the spread in Chapter Contents.
+#
+#         This is useful for multi-spread collections
+#         where only the first spread should appear
+#         in Chapter Contents.
+#
+#         Use Boolean values without quotation marks.
+#
 # =================================================
 
 spreads: 

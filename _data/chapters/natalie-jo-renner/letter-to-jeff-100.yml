@@ -10,8 +10,8 @@
 # =========================================
 
 title: A Letter from Natalie
-
 layout: photo-and-letter
+show_in_contents: true
 
 
 # Left scrapbook page.

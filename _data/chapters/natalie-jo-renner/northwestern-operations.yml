@@ -11,8 +11,8 @@
 # =========================================
 
 title: Northwestern Operations
-
 layout: panoramic
+show_in_contents: true
 
 center_seam: false
 
