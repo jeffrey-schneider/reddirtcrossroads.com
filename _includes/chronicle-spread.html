@@ -2,28 +2,38 @@
 =================================================
 File: chronicle-spread.html
 Project: The Red Dirt Crossroads Chronicle
+Version: 2.4
 
 Purpose:
-Render an individual scrapbook spread using
-the layout specified in its YAML data file.
+    Render an individual scrapbook spread using
+    the layout specified in its YAML data file.
 
 Supported layouts:
-two-photo
-single-photo
-four-photo
-photo-and-letter
-panoramic
-letter-and-letter
-six-photo
-
+    two-photo
+    single-photo
+    four-photo
+    photo-and-letter
+    panoramic
+    letter-and-letter
+    six-photo
+    document
 
 System defaults:
-Defined in _config.yml.
+    Defined in _config.yml.
 
 Dependencies:
-chronicle-photo.html
-chronicle-letter.html
-chronicle.css
+    chronicle-photo.html
+    chronicle-letter.html
+    chronicle.css
+
+Asset directories:
+    Photographs and document previews:
+        assets/images/chronicle/chapters/
+        <character-id>/
+
+    Full PDF documents:
+        assets/documents/chronicle/
+        <character-id>/
 
 Each spread is independent of preceding spreads.
 =================================================
@@ -44,7 +54,7 @@ spread does not specify a layout.
 {% endcomment %}
 
 {% assign spread_layout = spread.layout
-| default: site.chronicle.default_layout %}
+    | default: site.chronicle.default_layout %}
 
 
 {% comment %}
@@ -53,8 +63,18 @@ using the character's unique identifier.
 {% endcomment %}
 
 {% assign image_directory = '/assets/images/chronicle/chapters/'
-| append: include.character.id
-| append: '/' %}
+    | append: include.character.id
+    | append: '/' %}
+
+
+{% comment %}
+Construct the default PDF document directory
+using the character's unique identifier.
+{% endcomment %}
+
+{% assign document_directory = '/assets/documents/chronicle/'
+    | append: include.character.id
+    | append: '/' %}
 
 
 {% comment %}
@@ -64,7 +84,8 @@ identify and navigate to the spread.
 {% endcomment %}
 
 <section class="chronicle-spread scrapbook-spread layout-{{ spread_layout }}"
-    id="spread-{{ include.character.id }}-{{ include.spread_id }}" data-character-id="{{ include.character.id }}"
+    id="spread-{{ include.character.id }}-{{ include.spread_id }}"
+    data-character-id="{{ include.character.id }}"
     data-page-title="{{ spread.title | escape }}" hidden>
 
     {% case spread_layout %}
@@ -88,8 +109,8 @@ identify and navigate to the spread.
         {% if spread.left %}
 
         {% include chronicle-photo.html
-        photo=spread.left
-        directory=image_directory %}
+            photo=spread.left
+            directory=image_directory %}
 
         {% endif %}
 
@@ -104,15 +125,16 @@ identify and navigate to the spread.
         displaying it on the right page.
         {% endcomment %}
 
-        <h2 class="spread-title spread-title-placeholder" aria-hidden="true">
+        <h2 class="spread-title spread-title-placeholder"
+            aria-hidden="true">
             {{ spread.title }}
         </h2>
 
         {% if spread.right %}
 
         {% include chronicle-photo.html
-        photo=spread.right
-        directory=image_directory %}
+            photo=spread.right
+            directory=image_directory %}
 
         {% endif %}
 
@@ -134,8 +156,8 @@ identify and navigate to the spread.
         {% if spread.left %}
 
         {% include chronicle-photo.html
-        photo=spread.left
-        directory=image_directory %}
+            photo=spread.left
+            directory=image_directory %}
 
         {% endif %}
 
@@ -189,8 +211,8 @@ identify and navigate to the spread.
             {% for photograph in spread.left %}
 
             {% include chronicle-photo.html
-            photo=photograph
-            directory=image_directory %}
+                photo=photograph
+                directory=image_directory %}
 
             {% endfor %}
 
@@ -202,7 +224,8 @@ identify and navigate to the spread.
 
     <div class="scrapbook-page right-page">
 
-        <h2 class="spread-title spread-title-placeholder" aria-hidden="true">
+        <h2 class="spread-title spread-title-placeholder"
+            aria-hidden="true">
             {{ spread.title }}
         </h2>
 
@@ -211,8 +234,8 @@ identify and navigate to the spread.
             {% for photograph in spread.right %}
 
             {% include chronicle-photo.html
-            photo=photograph
-            directory=image_directory %}
+                photo=photograph
+                directory=image_directory %}
 
             {% endfor %}
 
@@ -228,11 +251,11 @@ identify and navigate to the spread.
     PHOTO-AND-LETTER LAYOUT
 
     Left page:
-    Spread title and mounted photograph.
+        Spread title and mounted photograph.
 
     Right page:
-    Personal correspondence rendered
-    on simulated paper stationery.
+        Personal correspondence rendered
+        on simulated paper stationery.
 
     Letter contents are supplied through
     the individual YAML spread file.
@@ -248,8 +271,8 @@ identify and navigate to the spread.
         {% if spread.left %}
 
         {% include chronicle-photo.html
-        photo=spread.left
-        directory=image_directory %}
+            photo=spread.left
+            directory=image_directory %}
 
         {% endif %}
 
@@ -262,12 +285,11 @@ identify and navigate to the spread.
         {% if spread.letter %}
 
         {% include chronicle-letter.html
-        letter=spread.letter %}
+            letter=spread.letter %}
 
         {% endif %}
 
     </div>
-
 
 
     {% when 'panoramic' %}
@@ -280,10 +302,10 @@ identify and navigate to the spread.
     of the Chronicle.
 
     Components:
-    Centered spread title
-    Panoramic photograph
-    Optional photograph caption
-    Optional simulated center seam
+        Centered spread title
+        Panoramic photograph
+        Optional photograph caption
+        Optional simulated center seam
 
     The existing photograph renderer
     supplies the image and mounting corners.
@@ -301,8 +323,8 @@ identify and navigate to the spread.
         <div class="panoramic-photo">
 
             {% include chronicle-photo.html
-            photo=spread.photo
-            directory=image_directory %}
+                photo=spread.photo
+                directory=image_directory %}
 
         </div>
 
@@ -328,32 +350,36 @@ identify and navigate to the spread.
     on facing scrapbook pages.
 
     Each letter has its own:
-    Page title
-    Date
-    Location
-    Salutation
-    Body
-    Closing
-    Signature
-    Vertical scrollbar
+        Page title
+        Date
+        Location
+        Salutation
+        Body
+        Closing
+        Signature
+        Vertical scrollbar
 
     Dependencies:
-    chronicle-letter.html
-    chronicle.css
+        chronicle-letter.html
+        chronicle.css
     =========================================
     {% endcomment %}
 
     <div class="scrapbook-page left-page">
 
         {% if spread.left.title %}
+
         <h2 class="spread-title">
             {{ spread.left.title }}
         </h2>
+
         {% endif %}
 
         {% if spread.left %}
+
         {% include chronicle-letter.html
-        letter=spread.left %}
+            letter=spread.left %}
+
         {% endif %}
 
     </div>
@@ -363,14 +389,18 @@ identify and navigate to the spread.
     <div class="scrapbook-page right-page">
 
         {% if spread.right.title %}
+
         <h2 class="spread-title">
             {{ spread.right.title }}
         </h2>
+
         {% endif %}
 
         {% if spread.right %}
+
         {% include chronicle-letter.html
-        letter=spread.right %}
+            letter=spread.right %}
+
         {% endif %}
 
     </div>
@@ -388,8 +418,8 @@ identify and navigate to the spread.
     of photographs.
 
     Dependencies:
-    chronicle-photo.html
-    chronicle.css
+        chronicle-photo.html
+        chronicle.css
 
     External book dimensions remain unchanged.
     =========================================
@@ -406,8 +436,8 @@ identify and navigate to the spread.
             {% for photograph in spread.left %}
 
             {% include chronicle-photo.html
-            photo=photograph
-            directory=image_directory %}
+                photo=photograph
+                directory=image_directory %}
 
             {% endfor %}
 
@@ -419,7 +449,8 @@ identify and navigate to the spread.
 
     <div class="scrapbook-page right-page">
 
-        <h2 class="spread-title spread-title-placeholder" aria-hidden="true">
+        <h2 class="spread-title spread-title-placeholder"
+            aria-hidden="true">
             {{ spread.title }}
         </h2>
 
@@ -428,10 +459,164 @@ identify and navigate to the spread.
             {% for photograph in spread.right %}
 
             {% include chronicle-photo.html
-            photo=photograph
-            directory=image_directory %}
+                photo=photograph
+                directory=image_directory %}
 
             {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    {% when 'document' %}
+
+    {% comment %}
+    =========================================
+    DOCUMENT LAYOUT
+    Introduced in Chronicle Version 2.4.
+
+    Left page:
+        Portrait-oriented document preview.
+        Optional document caption.
+
+    Right page:
+        Document category.
+        Document title.
+        Optional subtitle.
+        Optional narrative.
+        View Full Document link.
+        Document format and designation.
+
+    The full document opens in a separate
+    browser tab, preserving the reader's
+    current position in the Chronicle.
+
+    Preview and PDF files are stored in
+    separate character-specific directories.
+
+    External book dimensions remain unchanged.
+    =========================================
+    {% endcomment %}
+
+    <div class="scrapbook-page left-page">
+
+        <figure class="document-preview">
+
+            {% if spread.document.preview %}
+
+            <img class="document-preview-image"
+                src="{{ image_directory | append: spread.document.preview | relative_url }}"
+                alt="{{ spread.title | escape }}">
+
+            {% else %}
+
+            <p class="document-preview-unavailable">
+                Document preview unavailable.
+            </p>
+
+            {% endif %}
+
+            {% if spread.document.caption %}
+
+            <figcaption class="document-caption">
+
+                {{ spread.document.caption | escape }}
+
+            </figcaption>
+
+            {% endif %}
+
+        </figure>
+
+    </div>
+
+    <div class="book-spine"></div>
+
+    <div class="scrapbook-page right-page">
+
+        <div class="document-information">
+
+            <div class="document-header">
+
+                <p class="document-category">
+
+                    {{ spread.document.category
+                        | default: 'Official Documents'
+                        | escape }}
+
+                </p>
+
+                <h1 class="document-title">
+
+                    {{ spread.title | escape }}
+
+                </h1>
+
+                {% if spread.document.subtitle %}
+
+                <p class="document-subtitle">
+
+                    {{ spread.document.subtitle | escape }}
+
+                </p>
+
+                {% endif %}
+
+                <div class="chapter-divider"></div>
+
+            </div>
+
+            <div class="document-narrative">
+
+                {% if spread.narrative %}
+
+                    {{ spread.narrative | markdownify }}
+
+                {% endif %}
+
+            </div>
+
+            <div class="document-actions">
+
+                {% if spread.document.file %}
+
+                <a class="document-open-button"
+                    href="{{ document_directory | append: spread.document.file | relative_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    View Full Document
+
+                </a>
+
+                {% else %}
+
+                <p class="document-file-unavailable">
+
+                    Full document unavailable.
+
+                </p>
+
+                {% endif %}
+
+                <p class="document-metadata">
+
+                    {{ spread.document.format
+                        | default: 'PDF'
+                        | escape }}
+
+                    {% if spread.document.designation %}
+
+                        &middot;
+
+                        {{ spread.document.designation | escape }}
+
+                    {% endif %}
+
+                </p>
+
+            </div>
 
         </div>
 
@@ -453,7 +638,7 @@ identify and navigate to the spread.
 
         <h2>{{ spread.title }}</h2>
 
-        <p>Unsupported layout: {{ spread_layout }} </p>
+        <p>Unsupported layout: {{ spread_layout }}</p>
 
     </div>
 

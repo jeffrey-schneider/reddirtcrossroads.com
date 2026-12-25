@@ -1,0 +1,29 @@
+# The Red Dirt Crossroads Chronicle
+# Document Layout - Version 2.4
+#
+# Natalie Jo Renner
+# Original Terms and Conditions of Probation
+
+title: Terms of Probation
+layout: document
+show_in_contents: true
+
+document:
+  category: Official Documents
+  subtitle: Natalie Jo Renner
+  preview: documents/terms-of-probation.webp
+  file: terms-of-probation.pdf
+  caption: Natalie's original terms of probation.
+  format: PDF
+  designation: Fictional court document
+
+narrative: |-
+  Following her conviction for possession of Xanax,
+  Natalie Jo Renner was placed on twelve months
+  of supervised probation under the supervision
+  of Ms. Jane Whitehead.
+
+  Eleven conditions governed her continued freedom.
+
+  At the time, compliance seemed a relatively
+  straightforward proposition.

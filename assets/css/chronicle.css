@@ -1619,3 +1619,461 @@ html, body {
         white-space: normal;
     }
 } /* End compact mobile navigation */
+
+/* =====================================================
+   CHRONICLE VERSION 2.4
+   Stage 3 - Document Layout
+
+   Purpose:
+       Display official and historical documents
+       within the Chronicle.
+
+   Left page:
+       Document preview.
+       Optional document caption.
+
+   Right page:
+       Document category.
+       Document title.
+       Optional subtitle.
+       Scrollable narrative.
+       Full document access button.
+       Document metadata.
+
+   Supported preview formats:
+       WebP (preferred)
+       PNG
+       JPEG
+
+   Full document format:
+       PDF
+
+   Dependencies:
+       chronicle-spread.html
+
+   External book dimensions and navigation
+   controls remain unchanged.
+
+   All styles are scoped to the document layout.
+   ===================================================== */
+
+
+/* Constrain the spread to standard book dimensions. */
+
+.layout-document {
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+}
+
+
+/* Prepare both scrapbook pages. */
+
+.layout-document .scrapbook-page {
+    box-sizing: border-box;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: clamp(12px, 2vw, 24px);
+
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   LEFT PAGE - DOCUMENT PREVIEW
+   ===================================================== */
+
+
+/* Establish the document preview display area. */
+
+.layout-document .document-preview {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    gap: 12px;
+}
+
+
+/* Preserve the original document proportions.
+
+   The preview must never be cropped or stretched.
+   No traditional photograph mounting corners.
+*/
+
+.layout-document .document-preview-image {
+    display: block;
+
+    flex: 0 1 auto;
+
+    width: auto;
+    height: auto;
+
+    min-height: 0;
+    max-width: 95%;
+    max-height: 100%;
+
+    object-fit: contain;
+
+    background-color: #f5f0e8;
+
+    border: 1px solid #a89c85;
+
+    box-shadow:
+        3px 5px 12px rgba(0, 0, 0, 0.45);
+}
+
+
+/* Optional caption beneath the document. */
+
+.layout-document .document-caption {
+    flex-shrink: 0;
+
+    max-width: 95%;
+    max-height: 25%;
+
+    margin: 0;
+
+    font-family: Georgia, serif;
+    font-size: clamp(0.7rem, 1.1vw, 0.95rem);
+    font-style: italic;
+
+    line-height: 1.4;
+    text-align: center;
+
+    color: #e9ddc5;
+
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+
+/* Diagnostic message for an omitted preview. */
+
+.layout-document .document-preview-unavailable {
+    color: #bca17d;
+
+    font-size: 0.9rem;
+    font-style: italic;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   RIGHT PAGE - DOCUMENT INFORMATION
+   ===================================================== */
+
+.layout-document .right-page {
+    justify-content: flex-start;
+}
+
+
+/* Establish the vertical information layout. */
+
+.layout-document .document-information {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   STATIONARY DOCUMENT HEADER
+   ===================================================== */
+
+.layout-document .document-header {
+    flex-shrink: 0;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+
+/* Document category. */
+
+.layout-document .document-category {
+    margin: 0 0 10px;
+
+    font-family: Georgia, serif;
+    font-size: clamp(0.65rem, 1vw, 0.85rem);
+
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    color: #bca17d;
+}
+
+
+/* Main document title. */
+
+.layout-document .document-title {
+    margin: 8px 0;
+
+    font-family: Georgia, serif;
+    font-size: clamp(1.1rem, 2.2vw, 2rem);
+
+    font-weight: normal;
+    line-height: 1.2;
+
+    color: #e9ddc5;
+}
+
+
+/* Optional document subtitle. */
+
+.layout-document .document-subtitle {
+    margin: 8px 0;
+
+    font-family: Georgia, serif;
+    font-size: clamp(0.8rem, 1.3vw, 1.1rem);
+
+    font-style: italic;
+
+    color: #e9ddc5;
+}
+
+
+/* Reuse the existing decorative divider. */
+
+.layout-document .chapter-divider {
+    width: 80%;
+
+    margin: 12px auto;
+}
+
+
+/* =====================================================
+   SCROLLABLE DOCUMENT NARRATIVE
+   ===================================================== */
+
+.layout-document .document-narrative {
+    flex: 1 1 0;
+
+    min-width: 0;
+    min-height: 0;
+
+    box-sizing: border-box;
+
+    padding: 4px 8px;
+
+    font-family: Georgia, serif;
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+
+    line-height: 1.6;
+    text-align: left;
+
+    color: #e9ddc5;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+
+    scrollbar-width: thin;
+    scrollbar-color: #a88960 #242321;
+}
+
+
+/* Maintain paragraph spacing. */
+
+.layout-document .document-narrative p {
+    margin: 0 0 12px;
+}
+
+
+/* =====================================================
+   STATIONARY DOCUMENT ACCESS AREA
+   ===================================================== */
+
+.layout-document .document-actions {
+    flex-shrink: 0;
+
+    padding-top: 12px;
+
+    text-align: center;
+}
+
+
+/* Style the PDF link as a Chronicle button. */
+
+.layout-document .document-open-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    min-height: 38px;
+    max-width: 100%;
+
+    padding: 8px 16px;
+
+    background-color: #71301f;
+    color: #e9ddc5;
+
+    border: 1px solid #a88960;
+    border-radius: 4px;
+
+    font-family: Georgia, serif;
+    font-size: clamp(0.75rem, 1.1vw, 0.95rem);
+
+    text-decoration: none;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+
+/* Mouse interaction. */
+
+.layout-document .document-open-button:hover {
+    background-color: #9b4529;
+}
+
+
+/* Keyboard accessibility. */
+
+.layout-document .document-open-button:focus-visible {
+    outline: 2px solid #e9ddc5;
+    outline-offset: 3px;
+}
+
+
+/* Document format and designation. */
+
+.layout-document .document-metadata {
+    margin: 8px 0 0;
+
+    font-family: Georgia, serif;
+    font-size: clamp(0.65rem, 1vw, 0.8rem);
+
+    line-height: 1.4;
+
+    color: #bca17d;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Diagnostic message for an omitted PDF file. */
+
+.layout-document .document-file-unavailable {
+    margin: 0;
+
+    color: #bca17d;
+
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+
+/* =====================================================
+   SHORT DESKTOP VIEWPORTS
+
+   Allow the information page to scroll when
+   there is insufficient room for its stationary
+   header, narrative and document access area.
+   ===================================================== */
+
+@media (min-width: 651px) and (max-height: 700px) {
+
+    .layout-document .document-information {
+        overflow-y: auto;
+    }
+
+    .layout-document .document-narrative {
+        flex-basis: auto;
+        min-height: 48px;
+    }
+
+} /* End short desktop document layout */
+
+
+/* =====================================================
+   MOBILE DOCUMENT LAYOUT
+
+   Display the document preview above its
+   accompanying narrative and access button.
+   ===================================================== */
+
+@media (max-width: 650px) {
+
+    .layout-document {
+        grid-template-rows: auto 12px auto;
+
+        aspect-ratio: auto;
+
+        overflow: visible;
+    }
+
+    .layout-document .scrapbook-page {
+        padding: 16px;
+
+        overflow: visible;
+    }
+
+    .layout-document .document-preview {
+        height: auto;
+    }
+
+    .layout-document .document-preview-image {
+        flex: none;
+
+        max-width: 90%;
+        max-height: 55vh;
+    }
+
+    .layout-document .document-caption {
+        max-height: none;
+        font-size: 0.85rem;
+    }
+
+    .layout-document .document-information {
+        height: auto;
+    }
+
+    .layout-document .document-title {
+        font-size: 1.4rem;
+    }
+
+    .layout-document .document-narrative {
+        flex: none;
+
+        max-height: 35vh;
+
+        font-size: 0.9rem;
+    }
+
+    .layout-document .document-open-button {
+        min-height: 44px;
+
+        font-size: 0.9rem;
+    }
+
+} /* End mobile document layout */
+
+
+/* =====================================================
+   END CHRONICLE VERSION 2.4 DOCUMENT LAYOUT
+   ===================================================== */
